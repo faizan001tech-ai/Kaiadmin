@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Right to Left Tooltip</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        .tooltip-container {
+            position: relative;
+            background-color: #ff3cac;
+            background-image: linear-gradient(225deg, #ff3cac 0%, #784ba0 50%, #2b86c5 100%);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 17px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            fill: #fff;
+            box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 25px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .tooltip-container .borde-back {
+            width: 60px;
+            height: 60px;
+            background-color: #232428;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: none;
+        }
+
+        .tooltip-container .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            background-color: #5865f2;
+            cursor: pointer;
+        }
+
+        .tooltip {
+            position: absolute;
+            top: 50%;
+            right: -160px; /* Initially positioned to the right */
+            transform: translateY(-50%);
+            width: 160px;
+            height: 60px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.6s ease-in-out;
+            border-radius: 50px;
+            background-color: #5865f2;
+            background: linear-gradient(0deg, #d3d3d3 70%, #ffffff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            padding-left: 16px;
+            color: #fff;
+            font-size: 18px;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 600;
+          
+        }
+
+        .tooltip::before {
+            position: absolute;
+            content: "";
+            height: 0.6em;
+            width: 0.6em;
+            left: -0.2em; /* Arrow positioned to the left */
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            background: var(--background);
+        }
+
+        .tooltip-container:hover .tooltip {
+            right: 20%; /* Moves left when hovered */
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            z-index: -10;
+        }
+
+        .tooltip-container:hover {
+            transform: translateX(50px); /* Moves the button slightly right */
+            transition: 0.5s linear;
+        }
+
+.sun {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffcc8565;
+    margin-top: 5px;
+}
+
+.sun:hover{
+    background-color: #ffcc859c;
+}
+.bell{
+    margin-top: 5px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffcc8565;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Tooltip Button -->
+    <div class="tooltip-container">
+        <span class="tooltip"> 
+         
+            <a href="#" class="me-3 sun"> 
+                <img width="27" height="27" src="https://img.icons8.com/emoji/50/dim-button-emoji.png" alt="dim-button-emoji"/>
+            </a>
+
+            <a href="#" class="me-3 bell"> 
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAbCAYAAACN1PRVAAAACXBIWXMAAAsTAAALEwEAmpwYAAABHUlEQVR4nO3UsUrEQBAG4AVBfQqxPpUrdibCXWGjaHGtrb0K+jaCvTbBVlvJjNEXsLJSTCecMxewjSya4MFxJNnbQsgPfzHF7keWIcZ0McZ8Pm2vK+NNWTcHe5g8hU1h/Cjr5mCYJLj/F3PzwpH80W4J4d0UVJbwdmFfKGz3hCCbCVUgZMKw6wW5BRDCt7kQ/1QZX7/YrrXGlPGyDiQVCBetoOLlYEUY3ptgQpC5c95rXrc540ZjTBMYtME0gUFjbEJ22AabkB12WJXuGcV3QZ7j3rISXLda/YcoLu53VoND0hQcM5z7QPJbd08NLOorR0e+HXPUNz7RFEdKeFY1xZHXhfMiDKfTf3k8DoYV8eGSEJwow5WD3BwM+1f5Bp+19peeRPqvAAAAAElFTkSuQmCC" alt="bell">
+               </a>
+
+
+        </span>
+        <span class="text">
+            <div class="borde-back">
+                <div class="icon">
+                   
+                <a href="#" class=" d-inline-block overflow-hidden rounded-circle" style="width: 50px; height: 50px;">
+                    <img src="panflex_imgs/logo/57.webp"   alt="logo" class="w-100 h-100" style="object-fit: cover;">
+                  </a>
+                </div>
+            </div>
+        </span>
+    </div>
+
+</body>
+</html>

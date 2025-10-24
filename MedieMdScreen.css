@@ -1,0 +1,135 @@
+
+
+
+
+@media screen and (max-width: 12800px){
+
+}
+
+/* Responsive - Hide Sidebar on Small Screens */
+@media screen and (max-width: 990px) {
+    .sidebar {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 70px;
+        height: calc(100vh - 70px);
+        z-index: 1000;
+    }
+
+    .content {
+        margin-left: 0;
+    }
+
+    .sidebar.show {
+        display: block;
+    }
+}
+
+.status-icon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-icon span {
+    font-weight: bold;
+}
+
+/* cards */
+.card-body{
+    height: 300px;
+}
+.dollor{
+ width: 40px;
+ height: 40px;
+}
+
+/* Responsive - Hide Sidebar on Small Screens */
+@media screen and (max-width: 990px) {
+    .sidebar {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0px;
+        height: calc(100vh - 70px);
+        z-index: 1000;
+    }
+
+    .content {
+        margin-left: 0;
+    }
+
+    .sidebar.show {
+        display: block;
+    }
+    .status-icon {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .status-icon span {
+        font-weight: bold;
+    }
+    .navbar_from input{
+        display: none;
+    }
+    
+}
+
+
+@media screen and (max-width: 768px){
+
+}
+
+
+/* Media query for screens with max-width 625px */
+@media screen and (max-width: 625px) {
+  .nav_bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+  }
+  
+  .navbar-brand img {
+      width: 30px;
+      height: 30px;
+      margin-left: 10px;
+      margin-bottom: 25px;
+
+  }
+
+  .navbar-brand h4 {
+      font-size: 16px;
+      margin: 0;
+      margin-bottom: 25px;
+  }
+  
+  .navbar_from input {
+      display: none;
+     
+  }
+  
+  .navbar_Social_Icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+  }
+  #sidebarToggle{
+    margin-bottom: 25px;
+    border: none;
+  }
+  
+  .bell, .sun, .rounded-circle img {
+      display: none;
+  }
+ 
+  
+}
+
+  @media screen and (max-width: 480px){
+
+  }
+  

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .progress-container {
+    display: flex;
+    flex-direction: row; /* Aligns bars in a row */
+    gap: 11px; /* Adds space between bars */
+    justify-content: center;
+    align-items: flex-end; /* Aligns bars to the bottom */
+    height: 150px; /* Adjust container height */
+  }
+
+  progress[value] {
+    writing-mode: vertical-lr; /* प्रोग्रेस बार को वर्टिकल बनाना */
+    appearance: none;
+    width: 6px; /* बार की चौड़ाई */
+    height: 100px; /* बार की ऊँचाई */
+    background: #e0e0e0; /* हल्का ग्रे बैकग्राउंड */
+    border: none;
+    border-radius: 6px;
+    transform: rotate(180deg); /* उल्टा कर दिया */
+}
+
+  progress[value]::-webkit-progress-bar {
+    background: #e0e0e0;
+    border-radius: 6px;
+  }
+
+  progress[value]::-webkit-progress-value {
+    background: #2196f3; /* Blue filled color */
+    border-radius: 6px;
+  }
+
+  progress[value]::-moz-progress-bar {
+    background: #2196f3; /* Firefox support */
+    border-radius: 6px;
+  }
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+		<progress value="58" max="100" style="--value: 58;"></progress>
+    <progress value="100" max="100" style="--value: 100;"></progress>
+		<progress value="25" max="100" style="--value: 25;"></progress>
+		<progress value="50" max="100" style="--value: 50;"></progress>
+		<progress value="75" max="100" style="--value: 75;"></progress>
+    <progress value="38" max="100" style="--value: 38;"></progress>
+		<progress value="72" max="100" style="--value: 72;"></progress>
+	  </div>
+</body>
+</html>

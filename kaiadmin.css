@@ -1,0 +1,450 @@
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+/* ----------- */
+/* Loader ko full screen overlay banane ke liye */
+.loader {
+    z-index: 9999;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+}
+
+.loader_child {
+    width: 50px;
+    aspect-ratio: 1;
+    display: grid;
+    border: 4px solid #0000;
+    border-radius: 50%;
+    border-color: #ccc #0000;
+    animation: l16 1s infinite linear;
+  }
+  .loader_child::before,
+  .loader_child::after {    
+    content: "";
+    grid-area: 1/1;
+    margin: 2px;
+    border: inherit;
+    border-radius: 50%;
+  }
+  .loader_child::before {
+    border-color: #f03355 #0000;
+    animation: inherit; 
+    animation-duration: .5s;
+    animation-direction: reverse;
+  }
+  .loader_child::after {
+    margin: 8px;
+  }
+  @keyframes l16 { 
+    100%{transform: rotate(1turn)}
+  }
+
+/* Jab page load hojaye to loader hide ho jaye */
+.hidden {
+    display: none;
+}
+/* end loader */
+
+.navbar {
+    height: 70px;
+}
+
+.navbar .nav_bar {
+    margin-left: 30px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.navbar-brand img {
+    width: 30px;
+    height: 30px;
+}
+
+.navbar_Social_Icons {
+    margin-right: 30px;
+}
+
+.bell{
+    margin-top: 5px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffcc8565;
+}
+.sun{
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffcc8565;
+    margin-top: 5px;
+}
+
+.tooltip-container{
+    display: none;
+}
+
+/* -------------------layout------------------ */
+
+.layout {
+    width: 100vw; /* Pure screen ki width lein */
+    display: flex;
+    gap: 0px;
+}
+
+.sidebar {
+   width: 250px; /* Sidebar ka fixed width */
+    height: 100vh;
+    background: #f8f9fa;
+    padding: 20px;
+    position: fixed;
+    margin-top: 70px;
+    overflow-y: auto; /* vertical scroll enable کرتا ہے */
+   
+}
+
+.sidebar, .content {
+    margin: 0;
+    padding: 0;
+}
+.sidebar a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    padding: 10px;
+}
+
+.sidebar a:hover {
+    background: #e9ecef;
+    border-radius: 5px;
+}
+
+.sidebar .active {
+    font-weight: bold;
+    color: #007bff;
+}
+
+
+.text-muted{
+    margin-left: 10px;
+    margin-top: 40px;
+    font-size: 11px;
+}
+
+.sidebar a i{
+    margin-right: 8px; 
+}
+.sidebar a{
+    font-size: 12px;
+}
+
+
+ /* Rotate caret icon when dropdown is open */
+ a[aria-expanded="true"] .bi-caret-right-fill {
+    transform: rotate(90deg);
+    transition: transform 0.3s ease;
+  }
+  /* Icon spacing */
+  a .bi-caret-right-fill,
+  a .bi-cart,
+  a .bi-telephone,
+  a .bi-chat,
+  a .bi-envelope,
+  a .bi-suitcase,
+  a .bi-calendar-event,
+  a .bi-kanban,
+  a .bi-share,
+  a .bi-images,
+  a .bi-folder,
+  a .bi-calendar {
+    margin-right: 5px;
+  }
+      /* Submenu styling */
+      .submenu a {
+        padding-left: 25px;
+        color: #555;
+        font-size: 14px;
+      }
+/* -----------------content--------------- */
+.content {
+    flex-grow: 1; /* Allows content to take up remaining space */
+    margin-left: 270px;
+    position: relative;
+    top: 50px;
+    width:100%;
+    border-bottom: 3px solid #333; /* बॉटम बॉर्डर */
+    /* padding: 20px; अंदरूनी स्पेसिंग */
+    background-color: #ccc;
+    
+}
+.bg_color_content{
+    width: 100%;
+    background-color: #adf;
+}
+
+/* first cards */
+.progress-container {
+    display: flex;
+    flex-direction: row; /* Aligns bars in a row */
+    gap: 11px; /* Adds space between bars */
+    justify-content: center;
+    align-items: flex-end; /* Aligns bars to the bottom */
+    height: 140px; /* Adjust container height */
+
+
+  }
+
+  progress[value] {
+    writing-mode: vertical-lr; /* प्रोग्रेस बार को वर्टिकल बनाना */
+    appearance: none;
+    width: 6px; /* बार की चौड़ाई */
+    height: 100px; /* बार की ऊँचाई */
+    background: #e0e0e0; /* हल्का ग्रे बैकग्राउंड */
+    border: none;
+    border-radius: 6px;
+    transform: rotate(180deg); /* उल्टा कर दिया */
+  
+}
+
+  progress[value]::-webkit-progress-bar {
+    background: #e0e0e0;
+    border-radius: 6px;
+  }
+
+  progress[value]::-webkit-progress-value {
+    background: #2196f3; /* Blue filled color */
+    border-radius: 6px;
+  }
+
+  progress[value]::-moz-progress-bar {
+    background: #2196f3; /* Firefox support */
+    border-radius: 6px;
+  }
+/*------------ cards--------------- */
+.card_title_Rs {
+    /* border: 1px solid black; */
+    width: 100%;
+    height: 26px;
+    flex-wrap: wrap;
+    display: flex;
+    justify-content: space-between;
+
+}
+.heading_waring_span{
+    /* border: 1px solid black; */
+    width: 50%;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    
+}
+.card-title{
+    font-size: 15px;
+}
+.warning-badge {
+    background-color: #fff3cd; /* Light yellow */
+    color: #d86a00; /* Orange text */
+    border: 1px solid #d86800d7; /* Light border */
+    padding: 4px 8px;
+    border-radius:30px; /* Rounded */
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+    width: 50px;
+    height: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 10px;
+    margin-bottom: 5px;
+}
+.attendens{
+    font-size: 0.8rem;
+    color: rgba(0, 0, 0, 0.493);
+    font-weight: 700;
+    opacity: 1;
+}
+
+
+@keyframes progress {
+    0% { --percentage: 0; }
+    100% { --percentage: var(--value); }
+  }
+  
+  @property --percentage {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  
+  [role="progressbar"] {
+    --percentage: var(--value);
+    --primary: #369;
+    --secondary: #adf;
+    --size: 130px;
+    animation: progress 2s 0.5s forwards;
+    width: var(--size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  
+  [role="progressbar"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(var(--primary) calc(var(--percentage) * 1%), var(--secondary) 0);
+    mask: radial-gradient(white 55%, transparent 0);
+    mask-mode: alpha;
+    -webkit-mask: radial-gradient(#0000 55%, #000 0);
+    -webkit-mask-mode: alpha;
+  }
+  
+  [role="progressbar"]::after {
+    counter-reset: percentage var(--value);
+    content: counter(percentage) '%';
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: calc(var(--size) / 5);
+    color: var(--primary);
+  }
+  
+  /* demo */
+.card{
+    position: relative;
+    flex-wrap: wrap; 
+}
+  
+.progres{
+    position: absolute;
+    height: 300px; /* Adjust height to fit the progress bar */
+    width: 100%;
+    /* border: 1px solid black; */
+    display: flex; /* Enables flexbox */
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+}
+
+.paymaent_pader{
+    width: 100%;
+    height: 100px;
+    /* border: 1px solid black; */
+    position: relative;
+    top: 145px;
+}
+.pay_chlid{
+    width: 100%;
+    height: 28px;
+    /* border: 1px solid black; */
+}
+.emty_div{
+    width: 18px;
+    height: 10px;
+    /* border: 1px solid black; */
+    border-radius: 2px;
+}
+.pay_chlid h6{
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600 !important;
+    margin: 0px 0px 1px 4px;
+}
+/* -----------------line grapgh----------------------- */
+
+.card_second {
+    width: 100%;
+    overflow: hidden;
+    margin: 0px auto;
+    padding: 0px;
+    margin-top: 35px;
+    border: none !important;
+}
+
+.statistic {
+    position: relative;
+    height: 200px;
+    width: 100%; /* Ensure full width */
+    margin: 0 auto;
+
+}  
+
+/* fourth persantage */
+.semi-circle-container {
+    position: relative;
+    width: 200px;
+    height: 100px;
+    overflow: hidden;
+}
+
+.progress-shadow, .progress-fill {
+    position: absolute;
+    width: 200px;
+    height: 100px;
+    border-radius: 100px 100px 0 0;
+    top: 0;
+    left: 0;
+}
+
+.progress-shadow {
+    background-color: silver;
+}
+
+.progress-fill {
+    background-color: steelblue;
+    transform-origin: center bottom;
+    transform: rotate(0deg);
+    transition: transform 1s ease-in-out;
+}
+
+.interior-circle {
+    position: absolute;
+    width: 180px;
+    height: 90px;
+    border-radius: 90px 90px 0 0;
+    background-color: white;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#percentageText {
+    font-size: 20px;
+    font-weight: bold;
+    color: black;
+}
+
+/* ------------lasting---------------- */
+.lasting{
+    width: 100%;
+    height: 500px;
+    border: 1px solid black;
+}
